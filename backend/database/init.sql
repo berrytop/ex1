@@ -1,0 +1,22 @@
+-- MariaDB Todo Database 초기화 스크립트
+-- 실행 방법: mysql -u root -p1234 < init.sql
+
+-- 데이터베이스 생성
+CREATE DATABASE IF NOT EXISTS todo
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE todo;
+
+-- todos 테이블 생성
+CREATE TABLE IF NOT EXISTS todos (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  text VARCHAR(255) NOT NULL,
+  completed TINYINT(1) NOT NULL DEFAULT 0,
+  due_at DATETIME NULL,
+  completed_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todo App</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;700&display=swap" rel="stylesheet">
+  <script defer src="app.js"></script>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#4f46e5">
+</head>
+<body>
+  <main class="container">
+    <h1 class="title">오늘의 할 일</h1>
+
+    <form id="todo-form" autocomplete="off" class="todo-form" aria-label="할 일 추가 폼">
+      <input id="todo-input" class="todo-input" type="text" placeholder="할 일을 입력하세요" aria-label="할 일 입력">
+      <input id="todo-due" class="todo-due" type="datetime-local" aria-label="완료 기한">
+      <button id="add-btn" class="add-btn" type="submit" aria-label="할 일 추가">추가</button>
+    </form>
+
+    <section class="controls" aria-label="보기 및 삭제 컨트롤">
+      <div class="filters" role="tablist" aria-label="필터">
+        <button id="filter-all" class="filter-btn is-active" role="tab" aria-selected="true">전체</button>
+        <button id="filter-active" class="filter-btn" role="tab" aria-selected="false">미완료</button>
+        <button id="filter-completed" class="filter-btn" role="tab" aria-selected="false">완료</button>
+      </div>
+      <div class="actions">
+        <button id="sort-due" class="filter-btn" type="button" aria-pressed="false">마감순</button>
+        <button id="clear-completed" class="clear-btn" type="button">완료 항목 삭제</button>
+        <button id="clear-all" class="clear-btn danger" type="button">전체 삭제</button>
+      </div>
+    </section>
+
+    <section class="status-bar" aria-live="polite">
+      <span id="remaining-count">남은 할 일: 0</span>
+      <div class="view-toggle">
+        <button id="view-list" class="filter-btn is-active" type="button" aria-pressed="true">리스트</button>
+        <button id="view-week" class="filter-btn" type="button" aria-pressed="false">주간</button>
+      </div>
+    </section>
+
+    <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+    <section id="week-view" class="week-view" hidden aria-label="주간 보기"></section>
+  </main>
+</body>
+</html>
+
+
